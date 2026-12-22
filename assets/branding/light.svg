@@ -19,7 +19,5 @@ text{font-family:Arial,Helvetica,sans-serif}.mono{font-family:Menlo,Consolas,mon
 @keyframes scan{0%{opacity:0;transform:translateY(-160px)}10%,90%{opacity:.32}100%{opacity:0;transform:translateY(160px)}}
 @keyframes trace{to{stroke-dashoffset:-1000}}
 @keyframes boot{0%,100%{opacity:.12}12%,95%{opacity:1}}
-</style><g transform="translate(6 15) scale(.64)"><path fill="url(#ice)" d="M2 84 43 12H58L19 84Z"/>
-<path fill="#152337" d="M62 18 98 84H79L54 33Z"/>
-<path fill="url(#ice)" d="M30 84 48 52 56 67 47 84Z"/>
-<path fill="#1764d4" d="M75 12H94L78 40 69 24Z"/></g><text x="98" y="57" fill="#152337" font-size="25" class="sans" font-weight="700" letter-spacing="0" text-anchor="start">Abhishek Yadav</text><text x="1196" y="56" fill="#385375" font-size="22" class="mono" font-weight="400" letter-spacing="0" text-anchor="end">@abhskyd</text></svg>
+</style><g transform="translate(6 15) scale(.64)"><path fill="#152337" d="M14 24H30L61 50 30 76H14L45 50Z"/>
+<path fill="#2563EB" d="M59 64H89V76H59Z"/></g><text x="98" y="57" fill="#152337" font-size="25" class="sans" font-weight="700" letter-spacing="0" text-anchor="start">Abhishek Yadav</text><text x="1196" y="56" fill="#385375" font-size="22" class="mono" font-weight="400" letter-spacing="0" text-anchor="end">@abhskyd</text></svg>

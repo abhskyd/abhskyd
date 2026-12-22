@@ -78,21 +78,19 @@ def stars(n, w, h, seed=42):
     )
 
 
-# The diagonal cut through the A continues into the fork of a Y.
-MARK = """<path fill="url(#ice)" d="M2 84 43 12H58L19 84Z"/>
-<path fill="#F1F5F9" d="M62 18 98 84H79L54 33Z"/>
-<path fill="url(#ice)" d="M30 84 48 52 56 67 47 84Z"/>
-<path fill="#00F5FF" d="M75 12H94L78 40 69 24Z"/>"""
+# A terminal prompt with an angled cursor, optimized for small avatar sizes.
+MARK = """<path fill="#F1F5F9" d="M14 24H30L61 50 30 76H14L45 50Z"/>
+<path fill="#93C5FD" d="M59 64H89V76H59Z"/>"""
 
 
 def avatar():
     return svg(
         800,
         800,
-        "Abhishek Yadav monogram",
-        '<rect width="800" height="800" fill="#060912"/>'
-        + dot(340, 320, 480, "url(#mist)")
-        + group(100, 106, MARK, "scale(6)"),
+        "Terminal prompt logo",
+        '<rect width="800" height="800" fill="#0B1220"/>'
+        + '<rect x="116" y="116" width="568" height="568" rx="128" fill="#121E30" stroke="#293749" stroke-width="4"/>'
+        + group(132, 130, MARK, "scale(5.3)"),
         False,
     )
 
@@ -195,7 +193,7 @@ def hero():
 def signature(light):
     ink = "#152337" if light else W
     sub = "#385375" if light else M
-    mark = MARK.replace("#F1F5F9", ink).replace("#00F5FF", "#1764d4" if light else C)
+    mark = MARK.replace("#F1F5F9", ink).replace("#93C5FD", "#2563EB" if light else "#93C5FD")
     body = group(6, 15, mark, "scale(.64)") + txt(
         98, 57, "Abhishek Yadav", 25, ink, False, True
     )

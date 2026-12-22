@@ -107,7 +107,7 @@ def render(raw):
         "DATA.md": table(d),
         "assets/hero/nexus.svg": hero(),
         "assets/branding/avatar.svg": avatar(),
-        "assets/branding/mark.svg": svg(100, 100, "AY", MARK, False),
+        "assets/branding/mark.svg": svg(100, 100, "Terminal prompt logo", MARK, False),
         "portfolio/public/horizon.svg": svg(
             800, 800, "Event horizon", group(400, 400, core()), False
         ),
