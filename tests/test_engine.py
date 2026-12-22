@@ -127,7 +127,7 @@ class TestNexus(unittest.TestCase):
                 source.portfolio_link()
         with patch.dict(source.CONFIG, portfolio="https://example.org/"):
             self.assertIn(
-                "[Launch NEXUS", build.readme(source.summarize(source.local()))
+                "[Portfolio]", build.readme(source.summarize(source.local()))
             )
 
     def test_files(self):

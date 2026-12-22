@@ -1,4 +1,4 @@
-# NEXUS · operating guide
+# Profile maintenance
 
 The native profile lives in [README.md](README.md). The [Next.js site](portfolio/) builds independently from the same generated data. The square [AY avatar](assets/branding/avatar.png) is ready for a manual profile photo change. GitHub account settings are outside the generator.
 

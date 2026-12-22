@@ -1,4 +1,4 @@
-# Abhishek Yadav // NEXUS
+# Abhishek Yadav · Portfolio
 
 Use the project tabs, select and rotate a tower, switch the activity interval or type `help` in the terminal. Open commands with ⌘K or Ctrl+K. The terminal only interprets a small whitelist of local commands.
 

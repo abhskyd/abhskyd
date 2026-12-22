@@ -21,105 +21,54 @@ def picture(asset, alt):
 def readme(d):
     live = d["live"]
     link = source.portfolio_link()
-    label = (
-        "Launch NEXUS ↗"
-        if link.startswith("https:")
-        else "Interactive NEXUS · source & local preview"
-    )
+    label = "Portfolio" if link.startswith("https:") else "Portfolio source"
     url = "https://github.com/" + d["login"]
     parts = [
-        picture(
-            "hero/nexus",
-            "Abhishek Yadav · @abhskyd · Software developer · NEXUS Singularity 1.0",
-        ),
-        f"**[{label}]({link})** &nbsp; / &nbsp; [Repositories]({url}?tab=repositories) &nbsp; / &nbsp; [Data notes](ENGINE.md)",
-        "I build tools for people who like to keep their hands on the keyboard. That includes a file manager you can drive with Vim motions and a website you can explore from a shell.",
-        picture(
-            "telemetry/terminal",
-            "Identity core · Abhishek Yadav · terminal interfaces and developer tools",
-        ),
+        picture("hero/nexus", "Abhishek Yadav · Software developer · @abhskyd"),
+        "I build command-line tools, systems software, and web applications. "
+        "I'm interested in Rust, responsive terminal interfaces, and developer tooling.",
+        f"[Website](https://abhskyd.github.io/) · [Repositories]({url}?tab=repositories) · [{label}]({link})",
     ]
     if d["projects"]:
-        parts += [
-            picture(
-                "telemetry/matrix",
-                "Technology matrix · stacks are listed with each project below.",
-            ),
-            "## 03　Project universe",
-        ]
-    for p in d["projects"]:
-        parts += [
-            '<a href="'
-            + p["url"]
-            + '">'
-            + picture(
-                "projects/" + p["art"],
-                p["title"]
-                + " · "
-                + p["architecture"]
-                + " · "
-                + p["stat"]
-                + " · "
-                + p["status"],
-            )
-            + "</a>",
-            f"**[{p['title']} ↗]({p['url']})**　{p['detail']}"
-            + (f" [Website ↗]({p['demo']})" if "demo" in p else ""),
-            " · ".join(p["stack"]),
-        ]
-    parts += [
-        picture(
-            "telemetry/city",
-            "Isometric contribution city. Height uses a logarithmic scale.",
-        ),
-        f"**{d['scope']}**  \n"
-        + (
-            "Each tower represents an active day. Height tracks contributions."
-            if live
-            else "Each tower represents one authored commit across the three featured main branches. Height tracks additions plus deletions. This snapshot covers only these local Git histories."
-        ),
-        picture(
-            "telemetry/dashboard",
-            "Development telemetry · activity and language distribution",
-        ),
-        f"**{d['total']} {d['unit'].lower()}** across **{d['active']} active days** · {d['count']} "
-        + ("public repositories owned by @abhskyd" if live else "featured repositories")
-        + " · [Accessible data table](DATA.md)",
-        "## 06　Research & learning",
-        "How can a terminal stay responsive while it reads files, searches paths and checks Git status? I’m interested in the boundary between systems programming and interface design, from background work in Rust to keyboard navigation in React.",
-        picture(
-            "telemetry/activity",
-            "Activity pulse · each cell is one "
-            + ("day" if live else "hour")
-            + " · see the data table for counts.",
-        ),
-    ]
+        parts.append("## Technologies")
+        stacks = list(dict.fromkeys(tech for project in d["projects"] for tech in project["stack"]))
+        parts.append(" · ".join(stacks))
+        parts.append("## Projects")
+        projects = []
+        for project in d["projects"]:
+            line = f"- **[{project['title']}]({project['url']})** — {project['detail']}"
+            if project.get("demo"):
+                line += f" [Live site]({project['demo']})."
+            projects.append(line)
+        parts.append("\n".join(projects))
+
+    parts.append("## GitHub activity")
     if live:
-        m = d["metrics"]
         parts += [
-            f"Across the calendar window, GitHub reports **{m['commits']} commit contributions**, **{m['issues']} issue contributions** and **{m['reviews']} reviews**. Public search found **{m['prs']} PRs** opened by @abhskyd. The owned public repositories include **{d['forks']} forks** and have **{d['stars']} stars** in total."
+            picture("telemetry/dashboard", "GitHub activity and language distribution"),
+            d["scope"],
         ]
-        if m["restricted"]:
-            parts += [
-                "Calendar totals can include anonymized activity. See the data notes for scope."
-            ]
     else:
-        parts += [
-            "The two rows follow October 1 and 2, 2026, from midnight to midnight in India. [Browse public pull requests ↗](https://github.com/pulls?q=is%3Apr+author%3Aabhskyd+is%3Apublic)"
-        ]
+        parts.append(
+            f"[View contributions and activity on GitHub]({url}#js-contribution-activity)."
+        )
+
     parts += [
-        "## 08　Contact",
-        f"[GitHub · @abhskyd]({url})　/　[Project issues]({url}/finder/issues)　/　[How NEXUS works](ENGINE.md)",
-    ]
-    parts += [
-        '<picture>\n  <source media="(prefers-color-scheme: light)" srcset="assets/branding/light.svg">\n  <img width="100%" src="assets/branding/dark.svg" alt="Abhishek // NEXUS · Singularity 1.0">\n</picture>'
+        "<details>\n<summary>Activity visualizations</summary>",
+        picture("telemetry/city", "Isometric contribution activity"),
+        d["scope"],
+        "Each tower represents an active day; height shows contributions."
+        if live else "Each tower represents a commit from the three featured repository histories.",
+        picture("telemetry/activity", "Activity heatmap"),
+        "[Data and methodology](DATA.md)",
+        "</details>",
     ]
     return "\n\n".join(parts) + "\n"
 
 
 def table(d):
     lines = [
-        "# NEXUS data",
+        "# Activity data",
         d["scope"],
         "## " + d["unit"],
         "| Date | Count |",

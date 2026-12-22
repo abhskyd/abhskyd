@@ -4,20 +4,19 @@ from visual import C, V, W, M, G, T, box, dot, group, path, sin, stars, svg, txt
 COLORS = [C, V, "#518aff", G, "#f9bc7a", "#e2e8ff"]
 
 
-def header(number, title, tag):
+def header(title, tag):
     return (
-        txt(44, 55, f"SYS / {number:02}", 18, C)
-        + txt(183, 57, title, 32, W, False, True, -1)
+        txt(44, 57, title, 32, W, False, True, -1)
         + txt(1156, 54, tag, 17, M, anchor="end")
         + path("M44 85H1156", "#23314c")
     )
 
 
 def terminal(data):
-    body = header(1, "Identity core", "SHELL   /   01")
+    body = header("About", "TERMINAL")
     body += dot(1137, 130, 6, G, 'class="blink"')
     lines = [
-        ("init", "NEXUS 1.0   /   profile loaded"),
+        ("role", "Software developer"),
         ("whoami", "Abhishek Yadav   ·   @abhskyd"),
         ("focus", "Terminal interfaces  /  developer tools"),
         (
@@ -36,7 +35,7 @@ def terminal(data):
             + "</g>"
         )
     body += (
-        txt(45, 391, "~/nexus $", 24, V)
+        txt(45, 391, "abhskyd $", 24, V)
         + '<g class="cursor">'
         + box(193, 368, 13, 26, 1, C, C)
         + "</g>"
@@ -45,7 +44,7 @@ def terminal(data):
 
 
 def matrix(data):
-    out = header(2, "Technology matrix", "PROJECT TOOLCHAINS")
+    out = header("Technologies", "PROJECT STACKS")
     names = ["Terminal UI", "Web platform", "Distribution"]
     for i, p in enumerate(data["projects"]):
         j = ["layers", "shell", "cube"].index(p["art"])
@@ -116,7 +115,7 @@ def art(kind):
 
 def project(p, i):
     body = stars(190, 1200, 290) + group(979, 143, art(p["art"]))
-    body += txt(43, 52, f"0{i}   /   " + p["name"], 19, C) + txt(
+    body += txt(43, 52, p["name"], 19, C) + txt(
         42, 125, p["title"], 53, W, False, True, -2
     )
     body += txt(44, 174, p["architecture"], 25, M, False) + txt(
@@ -133,7 +132,7 @@ def city(d):
     step = 468 / n
     peak = max((t["value"] for t in towers), default=1) or 1
     out = stars(650, 1200, 832) + header(
-        4, "Contribution city", "DAILY VOLUME" if live else "COMMIT MAP"
+        "Contribution city", "DAILY VOLUME" if live else "COMMIT MAP"
     )
     label = (
         "active day   /   height by contributions"
@@ -207,7 +206,7 @@ def plot(values, w, h):
 
 def telemetry(d):
     live = d["live"]
-    out = header(5, "Development telemetry", "PUBLIC REPOS" if live else "LOCAL GIT")
+    out = header("Development activity", "PUBLIC REPOS" if live else "LOCAL GIT")
     cards = [
         (d["total"], d["unit"]),
         (d["active"], "Active days"),
@@ -276,7 +275,7 @@ def heatmap(d):
     live = d["live"]
     values = list(d["days"].values()) if live else d["series"]
     size = 20 if live else 44
-    out = header(7, "Activity pulse", "365 DAYS" if live else "48 HOURS   /   IST")
+    out = header("Activity heatmap", "365 DAYS" if live else "48 HOURS   /   IST")
     trail = []
     for i, v in enumerate(values):
         col, row = divmod(i, 7) if live else (i % 24, i // 24)
@@ -316,7 +315,7 @@ def heatmap(d):
 
 
 def compact_terminal(d):
-    out = txt(30, 54, "01   /   IDENTITY CORE", 24, C)
+    out = txt(30, 54, "ABOUT", 24, C)
     out += path("M30 77H570", "#344563")
     out += txt(30, 128, "$ whoami", 25, V)
     out += txt(30, 177, "Abhishek Yadav · @abhskyd", 29, W, False, True)
@@ -328,7 +327,7 @@ def compact_terminal(d):
     )
     out += txt(30, 454, min(d["days"]) + " → " + max(d["days"]), 23, M)
     out += (
-        txt(30, 519, "~/nexus $", 24, C)
+        txt(30, 519, "abhskyd $", 24, C)
         + '<g class="cursor">'
         + box(175, 496, 13, 24, 1, C, C)
         + "</g>"
@@ -337,7 +336,7 @@ def compact_terminal(d):
 
 
 def compact_matrix(d):
-    out = txt(30, 54, "02   /   TECHNOLOGY MATRIX", 24, C)
+    out = txt(30, 54, "TECHNOLOGIES", 24, C)
     for i, p in enumerate(d["projects"]):
         y = 90 + i * 136
         out += box(25, y, 550, 121, 16)
@@ -349,7 +348,7 @@ def compact_matrix(d):
 
 
 def compact_dashboard(d):
-    out = txt(30, 54, "05   /   TELEMETRY", 24, C)
+    out = txt(30, 54, "DEVELOPMENT ACTIVITY", 24, C)
     out += txt(30, 139, d["total"], 62, W, False, True) + txt(
         565, 131, d["unit"], 26, W, False, anchor="end"
     )

@@ -42,5 +42,5 @@ const result = await build({
 const script = result.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 writeFileSync(
   "../NEXUS.html",
-  `<!doctype html><html lang="en" class="${classes}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abhishek Yadav // NEXUS</title><link rel="icon" href="${assets.mark}"><style>${css}</style><div id="app"></div><script>${script}</script></html>`,
+  `<!doctype html><html lang="en" class="${classes}"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Abhishek Yadav | Software Developer</title><link rel="icon" href="${assets.mark}"><style>${css}</style><div id="app"></div><script>${script}</script></html>`,
 );

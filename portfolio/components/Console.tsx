@@ -5,7 +5,7 @@ import data from "../app/profile";
 export function Console() {
   const [input, edit] = useState("");
   const [log, setLog] = useState([
-    "NEXUS / shell initialized. Type help for commands.",
+    "Type help for commands.",
   ]);
   const history = useRef<string[]>([]),
     pos = useRef(0),
@@ -48,7 +48,7 @@ export function Console() {
     >
       <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10">
         <TerminalSquare size={17} />
-        abhskyd / nexus
+        Terminal
       </div>
       <div
         className="log"

@@ -89,7 +89,7 @@ def avatar():
     return svg(
         800,
         800,
-        "AY / NEXUS",
+        "Abhishek Yadav monogram",
         '<rect width="800" height="800" fill="#060912"/>'
         + dot(340, 320, 480, "url(#mist)")
         + group(100, 106, MARK, "scale(6)"),
@@ -179,27 +179,17 @@ def core():
 
 def hero():
     body = (
-        box(1, 1, 1198, 566, 22, "#050508")
-        + '<rect width="1200" height="568" rx="20" fill="url(#grid)"/>'
-        + stars(820, 1200, 568)
+        box(1, 1, 1198, 398, 22, "#050508")
+        + '<rect width="1200" height="400" rx="20" fill="url(#grid)" opacity=".6"/>'
+        + stars(400, 1200, 400)
+        + group(905, 200, core(), "scale(.70)")
+        + group(60, 45, MARK, "scale(.48)")
     )
-    body += group(892, 279, core(), "scale(.98)")
-    body += group(57, 44, MARK, "scale(.52)") + txt(
-        124, 79, "NEXUS", 24, W, False, True, 5
-    )
-    body += txt(265, 78, "//  SINGULARITY 1.0", 17, M)
-    body += txt(59, 172, "DEVELOPER INTELLIGENCE SYSTEM", 17, C, spacing=2)
-    body += txt(54, 274, "ABHISHEK", 104, W, False, True, -5) + txt(
-        54, 370, "YADAV", 104, "url(#ice)", False, True, -5
-    )
-    body += '<g class="scan" opacity="0">' + path("M60 270H563", C, 1) + "</g>"
-    body += (
-        txt(62, 427, "Software developer", 30, W, False)
-        + txt(60, 515, "@abhskyd", 21, C)
-        + txt(211, 515, "/   TERMINALS  +  SYSTEMS", 18, M)
-    )
-    body += txt(1138, 536, "FIG. 01   /   EVENT HORIZON", 15, M, anchor="end")
-    return svg(1200, 568, "Abhishek Yadav / Software developer / @abhskyd", body)
+    body += txt(57, 178, "Abhishek Yadav", 68, W, False, True, -2)
+    body += txt(60, 234, "Software developer", 34, "url(#ice)", False)
+    body += txt(60, 283, "Systems · Developer tools · Web", 23, M, False)
+    body += txt(60, 348, "@abhskyd", 23, C)
+    return svg(1200, 400, "Abhishek Yadav · Software developer · @abhskyd", body)
 
 
 def signature(light):
@@ -207,9 +197,7 @@ def signature(light):
     sub = "#385375" if light else M
     mark = MARK.replace("#F1F5F9", ink).replace("#00F5FF", "#1764d4" if light else C)
     body = group(6, 15, mark, "scale(.64)") + txt(
-        98, 57, "ABHISHEK  //  NEXUS", 25, ink, False, True, 3
+        98, 57, "Abhishek Yadav", 25, ink, False, True
     )
-    body += path("M470 48H889", sub, 1, 'opacity=".5"') + txt(
-        1196, 56, "SINGULARITY 1.0", 22, sub, anchor="end"
-    )
-    return svg(1200, 94, "NEXUS / Singularity 1.0", body, False)
+    body += txt(1196, 56, "@abhskyd", 22, sub, anchor="end")
+    return svg(1200, 94, "Abhishek Yadav · @abhskyd", body, False)

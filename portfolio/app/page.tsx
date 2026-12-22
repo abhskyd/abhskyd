@@ -69,7 +69,7 @@ function Projects({ paused }: { paused: boolean }) {
         >
           <div className="projectInfo">
             <div className="eyebrow">
-              0{idx + 1} &nbsp; / &nbsp; {p.stat}
+              {p.stat}
             </div>
             <h3>{p.title}</h3>
             <p>{p.detail}</p>
@@ -323,13 +323,12 @@ export default function Home() {
       </a>
       <div className="boot" aria-hidden="true">
         <img src={asset("mark")} width="64" height="64" alt="" />
-        NEXUS &nbsp; / &nbsp; INITIALIZING
       </div>
       <header>
         <div className="wrap flex items-center justify-between">
           <a className="brand" href="#home">
             <img src={asset("mark")} alt="" width="39" height="39" />
-            NEXUS
+            Abhishek
           </a>
           <nav>
             {sections.map((s) => (
@@ -372,8 +371,7 @@ export default function Home() {
               <b>.</b>
             </h1>
             <p>
-              I build terminal tools and web interfaces for people who think in
-              keyboard shortcuts.
+              I build command-line tools, systems software, and web applications.
             </p>
             <div className="actions flex gap-3 flex-wrap">
               <a href="#projects" className="primary">
@@ -398,20 +396,14 @@ export default function Home() {
             )}
           </div>
         </div>
-        <div className="folio flex justify-between">
-          <span>01 &nbsp; / &nbsp; SINGULARITY 1.0</span>
-          <span>ABHISHEK &nbsp; // &nbsp; NEXUS</span>
-        </div>
         <section id="projects">
           <div className="chapter">
-            <div className="eyebrow">02 &nbsp; / &nbsp; Project universe</div>
             <h2>Selected work</h2>
           </div>
           <Projects paused={paused} />
         </section>
         <section id="activity">
           <div className="chapter">
-            <div className="eyebrow">03 &nbsp; / &nbsp; Activity</div>
             <h2>Contribution city</h2>
             <p>
               {data.scope}
@@ -423,7 +415,6 @@ export default function Home() {
         </section>
         <section id="terminal">
           <div className="chapter">
-            <div className="eyebrow">04 &nbsp; / &nbsp; Interactive shell</div>
             <h2>Terminal</h2>
           </div>
           <Console />

@@ -12,7 +12,7 @@ const mono = localFont({
   variable: "--mono",
 });
 export const metadata = {
-  title: "Abhishek Yadav  //  NEXUS",
+  title: "Abhishek Yadav | Software Developer",
   description:
     "Explore Abhishek Yadav’s developer tools, terminal experiments and contribution city.",
 };

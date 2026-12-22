@@ -1,4 +1,4 @@
-# NEXUS data
+# Activity data
 Git snapshot · 2026-10-01 to 2026-10-02 · IST
 ## Commits
 | Date | Count |

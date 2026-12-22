@@ -1,4 +1,4 @@
-# NEXUS · local review
+# Profile validation
 
 ## Evidence
 
