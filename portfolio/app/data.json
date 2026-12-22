@@ -1,0 +1,207 @@
+{
+  "login": "abhskyd",
+  "live": false,
+  "scope": "Git snapshot · 2026-10-01 to 2026-10-02 · IST",
+  "unit": "Commits",
+  "total": 16,
+  "days": {
+    "2026-10-01": 3,
+    "2026-10-02": 13
+  },
+  "active": 2,
+  "series": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "metrics": {
+    "commits": 16
+  },
+  "projects": [
+    {
+      "title": "Finder",
+      "stack": [
+        "Rust",
+        "Ratatui",
+        "Tokio"
+      ],
+      "detail": "A keyboard-first file manager with fuzzy search, Git status and asynchronous previews.",
+      "architecture": "Terminal UI with background tasks",
+      "art": "layers",
+      "name": "finder",
+      "stat": "5 commits",
+      "status": "main @ 6d2b28d",
+      "url": "https://github.com/abhskyd/finder"
+    },
+    {
+      "title": "Terminal portfolio",
+      "stack": [
+        "Next.js",
+        "React",
+        "JavaScript"
+      ],
+      "detail": "A portfolio you can navigate from a shell, with history, tab completion and switchable themes.",
+      "architecture": "Static export with a browser shell",
+      "art": "shell",
+      "demo": "https://abhskyd.github.io/",
+      "name": "abhskyd.github.io",
+      "stat": "7 commits",
+      "status": "main @ b0b1782",
+      "url": "https://github.com/abhskyd/abhskyd.github.io"
+    },
+    {
+      "title": "Homebrew tap",
+      "stack": [
+        "Ruby",
+        "Homebrew"
+      ],
+      "detail": "Finder delivery for macOS and Linux, with an Apple Silicon binary and builds from source.",
+      "architecture": "Homebrew formula with platform selection",
+      "art": "cube",
+      "name": "homebrew-tap",
+      "stat": "4 commits",
+      "status": "main @ c1c0082",
+      "url": "https://github.com/abhskyd/homebrew-tap"
+    }
+  ],
+  "count": 3,
+  "forks": 0,
+  "stars": null,
+  "languages": [
+    {
+      "name": "Rust",
+      "value": 213912
+    },
+    {
+      "name": "JavaScript",
+      "value": 23979
+    },
+    {
+      "name": "Python",
+      "value": 9147
+    },
+    {
+      "name": "CSS",
+      "value": 7909
+    },
+    {
+      "name": "Shell",
+      "value": 1884
+    },
+    {
+      "name": "Ruby",
+      "value": 1226
+    }
+  ],
+  "towers": [
+    {
+      "label": "finder / 6d2b28d",
+      "value": 82
+    },
+    {
+      "label": "finder / b3d0321",
+      "value": 12
+    },
+    {
+      "label": "finder / 478ab00",
+      "value": 8
+    },
+    {
+      "label": "finder / bf22f4e",
+      "value": 84
+    },
+    {
+      "label": "finder / 7b8e3cc",
+      "value": 7907
+    },
+    {
+      "label": "abhskyd.github.io / b0b1782",
+      "value": 4
+    },
+    {
+      "label": "abhskyd.github.io / 984bb18",
+      "value": 395
+    },
+    {
+      "label": "abhskyd.github.io / 43851ea",
+      "value": 2679
+    },
+    {
+      "label": "abhskyd.github.io / 47e7de1",
+      "value": 64
+    },
+    {
+      "label": "abhskyd.github.io / 1c29fab",
+      "value": 146
+    },
+    {
+      "label": "abhskyd.github.io / 3cc29a9",
+      "value": 18
+    },
+    {
+      "label": "abhskyd.github.io / 8d1f550",
+      "value": 1130
+    },
+    {
+      "label": "homebrew-tap / c1c0082",
+      "value": 2
+    },
+    {
+      "label": "homebrew-tap / ac08a36",
+      "value": 28
+    },
+    {
+      "label": "homebrew-tap / fe71304",
+      "value": 7
+    },
+    {
+      "label": "homebrew-tap / 373cbb3",
+      "value": 33
+    }
+  ]
+}

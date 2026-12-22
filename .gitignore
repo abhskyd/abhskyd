@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.cache/
+.env*
+*.log
+.DS_Store
+*.tsbuildinfo
+playwright-report/
+test-results/
+__pycache__/
+NEXUS.html
+portfolio/next-env.d.ts
+Profile.html
+NEXUS.zip

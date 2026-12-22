@@ -1,0 +1,131 @@
+[
+  {
+    "name": "finder",
+    "ref": "6d2b28d",
+    "commits": [
+      {
+        "id": "6d2b28d",
+        "date": "2026-10-02",
+        "time": "17:07",
+        "lines": 82
+      },
+      {
+        "id": "b3d0321",
+        "date": "2026-10-02",
+        "time": "15:40",
+        "lines": 12
+      },
+      {
+        "id": "478ab00",
+        "date": "2026-10-02",
+        "time": "15:27",
+        "lines": 8
+      },
+      {
+        "id": "bf22f4e",
+        "date": "2026-10-02",
+        "time": "05:11",
+        "lines": 84
+      },
+      {
+        "id": "7b8e3cc",
+        "date": "2026-10-02",
+        "time": "04:48",
+        "lines": 7907
+      }
+    ],
+    "languages": {
+      "Shell": 1884,
+      "Python": 9147,
+      "Rust": 213912
+    },
+    "primary": "Rust"
+  },
+  {
+    "name": "abhskyd.github.io",
+    "ref": "b0b1782",
+    "commits": [
+      {
+        "id": "b0b1782",
+        "date": "2026-10-02",
+        "time": "03:00",
+        "lines": 4
+      },
+      {
+        "id": "984bb18",
+        "date": "2026-10-02",
+        "time": "02:50",
+        "lines": 395
+      },
+      {
+        "id": "43851ea",
+        "date": "2026-10-02",
+        "time": "00:52",
+        "lines": 2679
+      },
+      {
+        "id": "47e7de1",
+        "date": "2026-10-02",
+        "time": "00:03",
+        "lines": 64
+      },
+      {
+        "id": "1c29fab",
+        "date": "2026-10-01",
+        "time": "23:38",
+        "lines": 146
+      },
+      {
+        "id": "3cc29a9",
+        "date": "2026-10-01",
+        "time": "09:52",
+        "lines": 18
+      },
+      {
+        "id": "8d1f550",
+        "date": "2026-10-01",
+        "time": "09:37",
+        "lines": 1130
+      }
+    ],
+    "languages": {
+      "CSS": 7909,
+      "JavaScript": 23979
+    },
+    "primary": "JavaScript"
+  },
+  {
+    "name": "homebrew-tap",
+    "ref": "c1c0082",
+    "commits": [
+      {
+        "id": "c1c0082",
+        "date": "2026-10-02",
+        "time": "16:43",
+        "lines": 2
+      },
+      {
+        "id": "ac08a36",
+        "date": "2026-10-02",
+        "time": "16:28",
+        "lines": 28
+      },
+      {
+        "id": "fe71304",
+        "date": "2026-10-02",
+        "time": "15:32",
+        "lines": 7
+      },
+      {
+        "id": "373cbb3",
+        "date": "2026-10-02",
+        "time": "15:15",
+        "lines": 33
+      }
+    ],
+    "languages": {
+      "Ruby": 1226
+    },
+    "primary": "Ruby"
+  }
+]

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 514" width="600" height="514" role="img"><title>Technology matrix</title><defs>
+<linearGradient id="ice" x2="1" y2=".32"><stop stop-color="#00F5FF"/><stop offset=".46" stop-color="#CAFAFF"/><stop offset=".73" stop-color="#8ea2ff"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#132033"/><stop offset="1" stop-color="#0A0A12"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#133c7d" stop-opacity=".53"/><stop offset="1" stop-color="#050508" stop-opacity="0"/></radialGradient>
+<radialGradient id="flare"><stop stop-color="white"/><stop offset=".1" stop-color="#64fcff"/><stop offset="1" stop-color="#2563eb" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" stroke="#869cd4" stroke-opacity=".14" fill="none"/></pattern>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs><style>
+text{font-family:Arial,Helvetica,sans-serif}.mono{font-family:Menlo,Consolas,monospace}
+@media(prefers-reduced-motion:no-preference){
+.spin{animation:spin 55s linear infinite}.rev{animation:spin 36s linear infinite reverse}
+.blink{animation:blink 3s ease-in-out infinite}.cursor{animation:blink 1s steps(2) infinite}
+.flow{animation:flow 8s linear infinite}.scan{animation:scan 9s linear infinite}
+.trace{animation:trace 14s linear infinite}.boot{animation:boot 11s ease infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{50%{opacity:.23}}
+@keyframes flow{to{stroke-dashoffset:-200}}
+@keyframes scan{0%{opacity:0;transform:translateY(-160px)}10%,90%{opacity:.32}100%{opacity:0;transform:translateY(160px)}}
+@keyframes trace{to{stroke-dashoffset:-1000}}
+@keyframes boot{0%,100%{opacity:.12}12%,95%{opacity:1}}
+</style><rect width="600" height="514" rx="22" fill="#050508"/><ellipse cx="468.0" cy="0" rx="360.0" ry="514" fill="url(#mist)" opacity=".5"/><text x="30" y="54" fill="#00F5FF" font-size="24" class="mono" font-weight="400" letter-spacing="0" text-anchor="start">02   /   TECHNOLOGY MATRIX</text><rect x="25" y="90" width="550" height="121" rx="16" fill="url(#glass)" stroke="#23324b"/><g transform="translate(90 150) "><g class="spin"><circle cx="0.0" cy="0.0" r="33" fill="none" stroke="#00F5FF"/><circle cx="0.0" cy="33.0" r="5" fill="#F1F5F9" /></g></g><text x="155" y="140" fill="#F1F5F9" font-size="29" class="sans" font-weight="700" letter-spacing="0" text-anchor="start">Finder</text><text x="155" y="180" fill="#A6B4CC" font-size="24" class="sans" font-weight="400" letter-spacing="0" text-anchor="start">Rust · Ratatui · Tokio</text><rect x="25" y="226" width="550" height="121" rx="16" fill="url(#glass)" stroke="#23324b"/><g transform="translate(90 286) "><g class="spin"><circle cx="0.0" cy="0.0" r="33" fill="none" stroke="#A184FF"/><circle cx="0.0" cy="33.0" r="5" fill="#F1F5F9" /></g></g><text x="155" y="276" fill="#F1F5F9" font-size="29" class="sans" font-weight="700" letter-spacing="0" text-anchor="start">Terminal portfolio</text><text x="155" y="316" fill="#A6B4CC" font-size="24" class="sans" font-weight="400" letter-spacing="0" text-anchor="start">Next.js · React · JavaScript</text><rect x="25" y="362" width="550" height="121" rx="16" fill="url(#glass)" stroke="#23324b"/><g transform="translate(90 422) "><g class="spin"><circle cx="0.0" cy="0.0" r="33" fill="none" stroke="#518aff"/><circle cx="0.0" cy="33.0" r="5" fill="#F1F5F9" /></g></g><text x="155" y="412" fill="#F1F5F9" font-size="29" class="sans" font-weight="700" letter-spacing="0" text-anchor="start">Homebrew tap</text><text x="155" y="452" fill="#A6B4CC" font-size="24" class="sans" font-weight="400" letter-spacing="0" text-anchor="start">Ruby · Homebrew</text></svg>

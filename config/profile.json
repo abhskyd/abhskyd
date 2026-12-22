@@ -1,0 +1,29 @@
+{
+  "login": "abhskyd",
+  "name": "Abhishek Yadav",
+  "portfolio": null,
+  "projects": {
+    "finder": {
+      "title": "Finder",
+      "stack": ["Rust", "Ratatui", "Tokio"],
+      "detail": "A keyboard-first file manager with fuzzy search, Git status and asynchronous previews.",
+      "architecture": "Terminal UI with background tasks",
+      "art": "layers"
+    },
+    "abhskyd.github.io": {
+      "title": "Terminal portfolio",
+      "stack": ["Next.js", "React", "JavaScript"],
+      "detail": "A portfolio you can navigate from a shell, with history, tab completion and switchable themes.",
+      "architecture": "Static export with a browser shell",
+      "art": "shell",
+      "demo": "https://abhskyd.github.io/"
+    },
+    "homebrew-tap": {
+      "title": "Homebrew tap",
+      "stack": ["Ruby", "Homebrew"],
+      "detail": "Finder delivery for macOS and Linux, with an Apple Silicon binary and builds from source.",
+      "architecture": "Homebrew formula with platform selection",
+      "art": "cube"
+    }
+  }
+}

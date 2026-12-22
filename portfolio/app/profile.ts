@@ -1,0 +1,31 @@
+import snapshot from "./data.json";
+export type Profile = {
+  login: string;
+  live: boolean;
+  scope: string;
+  unit: string;
+  total: number;
+  days: Record<string, number>;
+  active: number;
+  series: number[];
+  metrics: Record<string, number>;
+  projects: Array<{
+    title: string;
+    stack: string[];
+    detail: string;
+    architecture: string;
+    art: string;
+    name: string;
+    stat: string;
+    status: string;
+    url: string;
+    demo?: string;
+  }>;
+  count: number;
+  forks: number;
+  stars: number | null;
+  languages: Array<{ name: string; value: number }>;
+  towers: Array<{ label: string; value: number }>;
+};
+const data: Profile = snapshot;
+export default data;
