@@ -1,127 +1,313 @@
 "use client";
-import { useRef, useEffect, useState } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useReducedMotion,
-  useInView,
-} from "framer-motion";
+
+import { useEffect, useState } from "react";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
+  Box,
+  Braces,
   ChevronLeft,
   ChevronRight,
   Command,
+  Cpu,
+  Github,
+  Globe2,
+  Network,
   Terminal,
-  Pause,
-  Play,
+  Folder,
+  FileCode2,
+  Search,
 } from "lucide-react";
-import dynamic from "next/dynamic";
 import { CommandDialog } from "../components/ui/command";
 import { Console } from "../components/Console";
 import { City } from "../components/City";
 import data from "./profile";
 
-const Field = dynamic(() => import("../components/Field"), { ssr: false });
-declare global {
-  interface Window {
-    NEXUS_PREVIEW?: Record<string, string>;
-  }
-}
-const asset = (file: string) =>
-  (typeof window !== "undefined" && window.NEXUS_PREVIEW?.[file]) ||
-  (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/" + file + ".svg";
-const profile = "https://github.com/abhskyd";
-const sections = ["Projects", "Activity", "Terminal"];
-const go = (id: string) => {
+const github = "https://github.com/" + data.login;
+const interests = [
+  {
+    name: "AI",
+    title: "Artificial intelligence",
+    icon: Network,
+    description:
+      "Exploring how models reason, use tools, and interact with the software around them.",
+    topics: "Models / agents / inference",
+  },
+  {
+    name: "Web",
+    title: "The web",
+    icon: Globe2,
+    description:
+      "Building thoughtful interfaces and understanding what happens between the browser and the backend.",
+    topics: "Interfaces / APIs / architecture",
+  },
+  {
+    name: "Systems",
+    title: "Systems engineering",
+    icon: Cpu,
+    description:
+      "Understanding software close to the machine, with a focus on performance, concurrency, and developer tools.",
+    topics: "Rust / runtimes / terminals",
+  },
+  {
+    name: "Blockchain",
+    title: "Blockchain",
+    icon: Box,
+    description:
+      "Exploring decentralized infrastructure, cryptography, and how distributed networks establish trust.",
+    topics: "Protocols / cryptography / networks",
+  },
+];
+
+function go(id: string) {
   document.getElementById(id)?.scrollIntoView();
   if (id === "terminal")
     document.getElementById("prompt")?.focus({ preventScroll: true });
-};
+}
 
-function Projects({ paused }: { paused: boolean }) {
-  const [idx, set] = useState(0);
-  const p = data.projects[idx] as (typeof data.projects)[number] & {
-    demo?: string;
-  };
-  if (!p)
-    return <a href={profile + "?tab=repositories"}>Browse repositories ↗</a>;
+function InterestMap() {
+  const [active, select] = useState(2);
+  const chosen = interests[active];
   return (
-    <div className="work panel">
-      <div className="tabs flex flex-wrap gap-2">
+    <div className="atlas" aria-label="Explore my interests">
+      <div className="atlas-head">
+        <span>
+          <span className="live-dot" /> Areas of interest
+        </span>
+        <span>SELECT A TOPIC</span>
+      </div>
+      <div className="map">
+        <div className="map-grid" aria-hidden="true" />
+        <div className="orbit orbit-outer" aria-hidden="true" />
+        <div className="orbit orbit-middle" aria-hidden="true" />
+        <div className="orbit orbit-inner" aria-hidden="true" />
+        <div className="map-axis axis-x" aria-hidden="true" />
+        <div className="map-axis axis-y" aria-hidden="true" />
+        {interests.map(({ name, icon: Icon }, i) => (
+          <div
+            key={name}
+            className={`map-branch branch-${i} ${active === i ? "branch-active" : ""}`}
+          >
+            <span className="branch-line" aria-hidden="true" />
+            <button
+              className="map-node"
+              aria-pressed={active === i}
+              onClick={() => select(i)}
+            >
+              <Icon size={22} strokeWidth={1.5} />
+              <span>{name}</span>
+            </button>
+          </div>
+        ))}
+        <div className="map-center" aria-hidden="true">
+          <span>
+            A<span>.</span>Y
+          </span>
+          <small>SOFTWARE</small>
+        </div>
+      </div>
+      <div className="atlas-detail" aria-live="polite">
+        <div className="detail-title">
+          <h2>{chosen.title}</h2>
+          <span>0{active + 1} / 04</span>
+        </div>
+        <p>{chosen.description}</p>
+        <div className="atlas-topics">{chosen.topics}</div>
+      </div>
+    </div>
+  );
+}
+
+function ProjectPreview({ name }: { name: string }) {
+  if (name === "finder")
+    return (
+      <div className="preview-window finder-preview" aria-hidden="true">
+        <div className="window-bar">
+          <span className="window-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span>finder — ~/projects</span>
+          <span>⌘</span>
+        </div>
+        <div className="finder-panes">
+          <div className="file-list">
+            <div className="preview-path">~/projects/finder</div>
+            <div className="file-row">
+              <Folder size={14} /> .github/
+            </div>
+            <div className="file-row selected">
+              <Folder size={14} /> src/ <span>›</span>
+            </div>
+            <div className="file-row">
+              <FileCode2 size={14} /> Cargo.toml
+            </div>
+            <div className="file-row">
+              <FileCode2 size={14} /> README.md
+            </div>
+            <div className="file-row">
+              <FileCode2 size={14} /> LICENSE
+            </div>
+          </div>
+          <div className="file-content">
+            <span className="preview-path">src/</span>
+            <div className="file-row">
+              <FileCode2 size={14} /> main.rs
+            </div>
+            <div className="code-lines">
+              <i />
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <span className="preview-note">ASYNC PREVIEW</span>
+          </div>
+        </div>
+        <div className="window-search">
+          <Search size={13} /> Fuzzy search <span>↵ Open</span>
+        </div>
+        <div className="window-status">
+          <span>● main</span>
+          <span>Rust · TUI</span>
+        </div>
+      </div>
+    );
+  if (name === "abhskyd.github.io")
+    return (
+      <div className="preview-window shell-preview" aria-hidden="true">
+        <div className="window-bar">
+          <span className="window-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span>abhskyd.github.io</span>
+          <span>⌘</span>
+        </div>
+        <div className="shell-body">
+          <span className="shell-muted">Welcome to my terminal.</span>
+          <p>
+            <span>$</span> whoami
+          </p>
+          <strong>Abhishek Yadav</strong>
+          <p>
+            <span>$</span> help
+          </p>
+          <span className="shell-muted">
+            projects &nbsp; about &nbsp; github
+          </span>
+          <p>
+            <span>$</span> <i className="cursor-block" />
+          </p>
+        </div>
+      </div>
+    );
+  if (name !== "homebrew-tap") return null;
+  return (
+    <div className="preview-window shell-preview" aria-hidden="true">
+      <div className="window-bar">
+        <span className="window-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span>macOS / Linux</span>
+        <span>⌘</span>
+      </div>
+      <div className="shell-body">
+        <span className="shell-muted"># Install Finder with Homebrew</span>
+        <p>
+          <span>$</span> brew tap abhskyd/tap
+        </p>
+        <p>
+          <span>$</span> brew install finder
+        </p>
+        <div className="install-line">
+          <span>✓</span> Apple Silicon package
+        </div>
+        <div className="install-line">
+          <span>✓</span> Source build support
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Projects() {
+  const [index, select] = useState(0);
+  const project = data.projects[index];
+  if (!project)
+    return <a href={github + "?tab=repositories"}>Browse repositories ↗</a>;
+  return (
+    <div className="work">
+      <div className="tabs" aria-label="Featured repositories">
         {data.projects.map((item, i) => (
           <button
             key={item.name}
-            aria-pressed={idx === i}
-            onClick={() => set(i)}
+            aria-pressed={index === i}
+            onClick={() => select(i)}
           >
-            {item.title}
+            <span className="tab-index">0{i + 1}</span>
+            <span>{item.title}</span>
+            <ArrowUpRight size={17} />
           </button>
         ))}
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.article
-          key={p.name}
-          initial={paused ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: paused ? 0 : 0.21 }}
-        >
-          <div className="projectInfo">
-            <div className="eyebrow">
-              {p.stat}
-            </div>
-            <h3>{p.title}</h3>
-            <p>{p.detail}</p>
-            <div className="stack">{p.stack.join("   /   ")}</div>
-            <div className="flex gap-5 flex-wrap">
-              <a className="inline" href={p.url}>
-                Repository <ArrowUpRight size={16} />
+      <article className="project" key={project.name}>
+        <div className="projectInfo">
+          <div className="project-meta">
+            <span>
+              {project.name === "finder"
+                ? "Systems / developer tools"
+                : project.name === "abhskyd.github.io"
+                  ? "Web / interface"
+                  : project.name === "homebrew-tap"
+                    ? "Tooling / distribution"
+                    : "Open source project"}
+            </span>
+          </div>
+          <h3>{project.title}</h3>
+          <p>{project.detail}</p>
+          <div className="stack">
+            {project.stack.map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
+          </div>
+          <div className="project-links">
+            <a className="inline" href={project.url}>
+              <Github size={17} /> View source <ArrowUpRight size={15} />
+            </a>
+            {project.demo && (
+              <a className="inline" href={project.demo}>
+                Live site <ArrowUpRight size={15} />
               </a>
-              {p.demo && (
-                <a className="inline" href={p.demo}>
-                  Visit website <ArrowUpRight size={16} />
-                </a>
-              )}
-            </div>
+            )}
           </div>
-          <div className="art">
-            <img alt="" width="400" height="300" src={asset(p.art)} />
-            <span>{p.status}</span>
+        </div>
+        <div className="project-visual">
+          <div className="visual-label">
+            <span>{project.title}</span>
+            <span>INTERFACE ILLUSTRATION</span>
           </div>
-        </motion.article>
-      </AnimatePresence>
+          <ProjectPreview name={project.name} />
+          <div className="visual-bottom">
+            <span>{project.architecture}</span>
+          </div>
+        </div>
+      </article>
     </div>
   );
 }
 
 function Analytics() {
-  const [daily, set] = useState(false);
-  const series = daily ? Object.values(data.days) : data.series;
+  const [daily, setDaily] = useState(false);
   const [selection, point] = useState(0);
+  const series = daily ? Object.values(data.days) : data.series;
   const max = Math.max(...series, 1);
-  const path = series
-    .map(
-      (v, i) =>
-        ((i * 500) / Math.max(1, series.length - 1)).toFixed(2) +
-        "," +
-        (116 - (110 * v) / max).toFixed(2),
-    )
-    .join(" ");
   const total = data.languages.reduce((a, b) => a + b.value, 0);
-  const metric = data.metrics as Record<string, number>;
-  const labels = [
-    [data.unit, data.total],
-    ["Active days", data.active],
-    [data.live ? "Public repos" : "Repositories", data.count],
-    ...(data.live
-      ? [
-          ["Public PRs", metric.prs],
-          ["Stars", data.stars],
-          ["Commit contributions", metric.commits],
-        ]
-      : []),
-  ];
   const date = Object.keys(data.days)[
     daily ? selection : data.live ? selection * 7 : Math.floor(selection / 24)
   ];
@@ -130,6 +316,18 @@ function Analytics() {
     : data.live
       ? "Week from " + date
       : date + " · " + String(selection % 24).padStart(2, "0") + ":00 IST";
+  const labels = [
+    [data.unit, data.total],
+    ["Active days", data.active],
+    [data.live ? "Public repos" : "Repositories", data.count],
+    ...(data.live
+      ? [
+          ["Stars", data.stars ?? 0],
+          ["Public PRs", data.metrics.prs ?? 0],
+          ["Commit contributions", data.metrics.commits ?? 0],
+        ]
+      : []),
+  ];
   return (
     <>
       <div className="numbers">
@@ -141,23 +339,24 @@ function Analytics() {
         ))}
       </div>
       <div className="charts">
-        <div className="panel">
+        <div className="panel chart-panel">
           <div className="flex justify-between items-center gap-2">
-            <h3>{data.unit}</h3>
+            <h3>{data.unit} over time</h3>
             <button
               className="period"
               onClick={() => {
                 point(0);
-                set(!daily);
+                setDaily(!daily);
               }}
             >
               {daily ? "Daily" : data.live ? "Weekly" : "Hourly"} ⇄
             </button>
           </div>
-          <svg
-            viewBox="0 0 500 125"
-            aria-label={data.unit + " over time"}
+          <div
+            className="bar-chart"
+            style={{ gap: series.length > 100 ? 0 : undefined }}
             role="img"
+            aria-label={data.unit + " over time"}
             onPointerMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               point(
@@ -165,35 +364,22 @@ function Analytics() {
                   0,
                   Math.min(
                     series.length - 1,
-                    Math.round(
-                      ((e.clientX - rect.left) * (series.length - 1)) /
-                        rect.width,
+                    Math.floor(
+                      ((e.clientX - rect.left) / rect.width) * series.length,
                     ),
                   ),
                 ),
               );
             }}
           >
-            <defs>
-              <linearGradient id="fill" x2="0" y2="1">
-                <stop stopColor="#00F5FF" stopOpacity=".36" />
-                <stop offset="1" stopColor="#00F5FF" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <polygon fill="url(#fill)" points={"0,116 " + path + " 500,116"} />
-            <polyline
-              fill="none"
-              points={path}
-              stroke="#00F5FF"
-              strokeWidth="2"
-            />
-            <circle
-              r="4"
-              fill="white"
-              cx={(selection * 500) / Math.max(series.length - 1, 1)}
-              cy={116 - (110 * series[selection]) / max}
-            />
-          </svg>
+            {series.map((value, i) => (
+              <div
+                key={i}
+                className={i === selection ? "bar-selected" : ""}
+                style={{ height: `${Math.max(3, (value / max) * 100)}%` }}
+              />
+            ))}
+          </div>
           <div className="flex items-center justify-between gap-2">
             <button
               className="icon"
@@ -222,13 +408,19 @@ function Analytics() {
               ? "Primary language by repository"
               : "Source bytes by language"}
           </h3>
-          {data.languages.map((l) => (
-            <div className="language" key={l.name}>
-              <span>{l.name}</span>
+          {data.languages.map((language) => (
+            <div className="language" key={language.name}>
+              <span>{language.name}</span>
               <div>
-                <i style={{ width: (l.value * 100) / total + "%" }} />
+                <i
+                  style={{
+                    width: (total ? (language.value * 100) / total : 0) + "%",
+                  }}
+                />
               </div>
-              {((l.value * 100) / total).toFixed(1)}%
+              <span>
+                {(total ? (language.value * 100) / total : 0).toFixed(1)}%
+              </span>
             </div>
           ))}
         </div>
@@ -239,189 +431,184 @@ function Analytics() {
 
 export default function Home() {
   const [show, toggle] = useState(false);
-  const [manual, pause] = useState(false);
-  const [gpu, enable] = useState(false);
-  const root = useRef<HTMLElement>(null),
-    hero = useRef<HTMLDivElement>(null);
-  const visible = useInView(hero);
-  const preference = useReducedMotion();
-  const [mounted, setMounted] = useState(false);
-  const reduced = mounted && preference;
-  useEffect(() => setMounted(true), []);
-  const paused = manual || !!reduced;
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        toggle((v) => !v);
+        toggle((value) => !value);
       }
     };
     window.addEventListener("keydown", key);
-    if (
-      window.matchMedia("(min-width: 800px)").matches &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      try {
-        const gl = document.createElement("canvas").getContext("webgl2");
-        enable(!!gl);
-        gl?.getExtension("WEBGL_lose_context")?.loseContext();
-      } catch {}
-    }
     return () => window.removeEventListener("keydown", key);
   }, []);
-  useEffect(() => {
-    if (!mounted || paused) return;
-    let dispose: (() => void) | undefined,
-      active = true;
-    Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-      ([{ gsap }, { ScrollTrigger }]) => {
-        if (!active) return;
-        gsap.registerPlugin(ScrollTrigger);
-        const context = gsap.context(() => {
-          gsap.fromTo(
-            ".horizon",
-            { y: 0 },
-            {
-              y: 65,
-              scrollTrigger: {
-                trigger: ".intro",
-                start: "top top",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-          gsap.utils.toArray<HTMLElement>(".chapter").forEach((el) =>
-            gsap.from(el, {
-              y: 18,
-              opacity: 0.42,
-              duration: 0.55,
-              scrollTrigger: { trigger: el, start: "top 92%", once: true },
-            }),
-          );
-        }, root);
-        dispose = () => context.revert();
-      },
-    );
-    return () => {
-      active = false;
-      dispose?.();
-    };
-  }, [mounted, paused]);
   return (
-    <main
-      ref={root}
-      className={paused ? "paused" : ""}
-      onPointerMove={(e) => {
-        if (paused || e.pointerType !== "mouse") return;
-        root.current?.style.setProperty("--x", e.clientX + "px");
-        root.current?.style.setProperty("--y", e.clientY + "px");
-      }}
-    >
+    <main id="home">
       <a href="#projects" className="skip">
         Skip to projects
       </a>
-      <div className="boot" aria-hidden="true">
-        <img src={asset("mark")} width="64" height="64" alt="" />
-      </div>
       <header>
-        <div className="wrap flex items-center justify-between">
-          <a className="brand" href="#home">
-            <img src={asset("mark")} alt="" width="39" height="39" />
-            Abhishek
+        <div className="wrap nav-wrap">
+          <a className="brand" href="#home" aria-label="Abhishek Yadav home">
+            <span className="brand-mark">
+              ay<span>.</span>
+            </span>
+            <span className="brand-name">Abhishek Yadav</span>
           </a>
-          <nav>
-            {sections.map((s) => (
-              <a href={"#" + s.toLowerCase()} key={s}>
-                {s}
-              </a>
-            ))}
+          <nav aria-label="Main navigation">
+            <a href="#projects">Work</a>
+            <a href="#about">About</a>
+            <a href="#activity">Activity</a>
           </nav>
-          <div className="flex items-center gap-2">
-            {!reduced && (
-              <button
-                aria-label={manual ? "Resume motion" : "Pause motion"}
-                className="icon"
-                onClick={() => pause((v) => !v)}
-              >
-                {manual ? <Play size={15} /> : <Pause size={15} />}
-              </button>
-            )}
+          <div className="header-actions">
             <button
-              aria-label="Open commands"
               className="icon command"
+              aria-label="Open commands"
               onClick={() => toggle(true)}
             >
               <Command size={15} /> K
             </button>
+            <a
+              className="github-link"
+              href={github}
+              aria-label="GitHub profile"
+            >
+              <Github size={17} />
+              <span>GitHub</span>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
       </header>
       <div className="wrap">
-        <div className="intro" id="home" ref={hero}>
+        <section className="intro" aria-label="Introduction">
           <div className="lead">
-            <div className="eyebrow flex items-center gap-3">
-              <i className="signal" />
-              Software developer
+            <div className="eyebrow">
+              <span className="orange-dot" /> SOFTWARE DEVELOPER{" "}
+              <span className="eyebrow-divider" /> @abhskyd
             </div>
             <h1>
               Abhishek
               <br />
-              <span>Yadav</span>
-              <b>.</b>
+              Yadav<span>.</span>
             </h1>
-            <p>
-              I build command-line tools, systems software, and web applications.
+            <p className="statement">
+              I build software from
+              <br className="desktop-break" /> the inside out.
             </p>
-            <div className="actions flex gap-3 flex-wrap">
+            <p className="intro-copy">
+              Interested in AI, the web, systems engineering, and blockchain. I
+              like understanding how things work, then making them work better.
+            </p>
+            <div className="actions">
               <a href="#projects" className="primary">
-                Explore projects <ArrowDown size={17} />
+                Explore my work <ArrowDown size={17} />
               </a>
               <button className="secondary" onClick={() => go("terminal")}>
-                <Terminal size={17} /> Terminal
+                <Terminal size={18} /> Terminal
               </button>
             </div>
           </div>
-          <div className="horizon" aria-hidden="true">
-            <img
-              src={asset(manual ? "still" : "horizon")}
-              alt=""
-              width="800"
-              height="800"
-            />
-            {gpu && !paused && visible && (
-              <div className="field">
-                <Field />
-              </div>
-            )}
-          </div>
-        </div>
-        <section id="projects">
-          <div className="chapter">
-            <h2>Selected work</h2>
-          </div>
-          <Projects paused={paused} />
+          <InterestMap />
         </section>
-        <section id="activity">
-          <div className="chapter">
-            <h2>Contribution city</h2>
+        <div className="hero-foot">
+          <span>
+            <Braces size={18} /> Open source developer tools
+          </span>
+          <a href="#projects">
+            Selected repositories <ArrowDown size={14} />
+          </a>
+        </div>
+        <section id="projects" className="section">
+          <div className="section-heading">
+            <div>
+              <div className="section-label">OPEN SOURCE</div>
+              <h2>
+                Selected work<span>.</span>
+              </h2>
+            </div>
+            <a className="text-link" href={github + "?tab=repositories"}>
+              All repositories <ArrowUpRight size={16} />
+            </a>
+          </div>
+          <Projects />
+        </section>
+        <section id="about" className="about section">
+          <div className="about-heading">
+            <div className="section-label">ABOUT ME</div>
+            <h2>
+              What I’m
+              <br /> exploring<span>.</span>
+            </h2>
+          </div>
+          <div className="about-content">
             <p>
-              {data.scope}
-              {data.live ? "" : " · Three main branches"}
+              I'm Abhishek, a developer who enjoys working across the stack,
+              from low-level tooling to interactive web experiences. I'm drawn
+              to the parts of software where performance, design, and useful
+              abstractions meet.
             </p>
+            <p>I’m currently exploring these four areas.</p>
+            <div className="interest-list">
+              {interests.map(({ name, topics, icon: Icon }) => (
+                <div key={name}>
+                  <Icon size={20} strokeWidth={1.6} />
+                  <strong>{name}</strong>
+                  <span>{topics}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="activity" className="section">
+          <div className="section-heading">
+            <div>
+              <div className="section-label">GITHUB ACTIVITY</div>
+              <h2>
+                Behind the code<span>.</span>
+              </h2>
+              <p className="section-note">
+                {data.scope}
+                {!data.live && " · Three featured repositories"}
+              </p>
+            </div>
+            <a
+              className="text-link"
+              href={github + "#js-contribution-activity"}
+            >
+              View on GitHub <ArrowUpRight size={16} />
+            </a>
           </div>
           <City />
           <Analytics />
         </section>
-        <section id="terminal">
-          <div className="chapter">
-            <h2>Terminal</h2>
+        <section id="terminal" className="section terminal-section">
+          <div className="terminal-intro">
+            <div className="section-label">INTERACTIVE SHELL</div>
+            <h2>
+              Prefer a<br /> terminal<span>?</span>
+            </h2>
+            <p>
+              Type <code>help</code> to explore the portfolio from a little
+              command line.
+            </p>
           </div>
           <Console />
         </section>
-        <footer className="flex justify-between gap-4">
-          <a href="#home">Back to top ↑</a>
-          <a href={profile}>GitHub / @abhskyd ↗</a>
+        <footer>
+          <div>
+            <span className="brand-mark">
+              ay<span>.</span>
+            </span>
+            <p>Abhishek Yadav</p>
+          </div>
+          <div className="footer-links">
+            <a href={github}>
+              GitHub <ArrowUpRight size={15} />
+            </a>
+            <a href="#home">
+              Back to top <ArrowRight size={15} />
+            </a>
+          </div>
         </footer>
       </div>
       <CommandDialog
@@ -430,9 +617,10 @@ export default function Home() {
         actions={{
           Home: () => go("home"),
           "Selected work": () => go("projects"),
-          "Contribution city": () => go("activity"),
+          About: () => go("about"),
+          Activity: () => go("activity"),
           "Open terminal": () => go("terminal"),
-          "GitHub profile": () => location.assign(profile),
+          "GitHub profile": () => location.assign(github),
         }}
       />
     </main>

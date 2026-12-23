@@ -14,7 +14,7 @@ const mono = localFont({
 export const metadata = {
   title: "Abhishek Yadav | Software Developer",
   description:
-    "Explore Abhishek Yadav’s developer tools, terminal experiments and contribution city.",
+    "Abhishek Yadav builds developer tools and explores AI, web development, systems engineering, and blockchain.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
