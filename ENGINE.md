@@ -14,7 +14,7 @@ python3 -m unittest discover -s tests
 
 Edit the project selection and optional HTTPS deployment URL in [config/profile.json](config/profile.json). Edit the README structure in [scripts/build.py](scripts/build.py). The generated README is replaced on refresh. Project descriptions are curated from documentation and manifests, so new repositories enter the aggregate automatically and require editorial selection to become cards.
 
-The monogram, atmospheric disk and typography live in [visual.py](scripts/visual.py). The city, dashboard, project art and heatmap live in [panels.py](scripts/panels.py). All images have a static first frame. Internal CSS adds motion only where the renderer supports it and the device permits it. The terminal is a simulation. The snake traces a fixed path through the chart. Only the site accepts input. To rasterize a changed avatar, run `rsvg-convert assets/branding/avatar.svg -o assets/branding/avatar.png`.
+The monogram, profile banner and legacy visualization artwork live in [visual.py](scripts/visual.py). The city, dashboard, project art and heatmap live in [panels.py](scripts/panels.py). All images have a static first frame. Internal CSS adds motion only where the renderer supports it and the device permits it. The terminal is a simulation. The snake traces a fixed path through the chart. Only the site accepts input. To rasterize a changed avatar, run `rsvg-convert assets/branding/avatar.svg -o assets/branding/avatar.png`.
 
 ## Data provenance
 

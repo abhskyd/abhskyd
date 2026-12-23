@@ -1,14 +1,21 @@
 <img width="100%" src="assets/hero/nexus.svg" alt="Abhishek Yadav · Software developer · @abhskyd">
 
-I build command-line tools, systems software, and web applications. I'm interested in Rust, responsive terminal interfaces, and developer tooling.
+I’m Abhishek, a software developer interested in **AI, web development, systems engineering, and blockchain**. I build developer tools and web applications, with a particular interest in how software works under the hood.
 
-[Website](https://abhskyd.github.io/) · [Repositories](https://github.com/abhskyd?tab=repositories) · [Portfolio source](portfolio/)
+[Terminal site](https://abhskyd.github.io/) · [Repositories](https://github.com/abhskyd?tab=repositories) · [Portfolio source](portfolio/)
 
-## Technologies
+## Focus areas
+
+- **AI** — models, agents, and inference.
+- **Web** — interfaces, APIs, and application architecture.
+- **Systems** — Rust, runtimes, and developer tooling.
+- **Blockchain** — decentralized networks, protocols, and cryptography.
+
+## Technologies used
 
 Rust · Ratatui · Tokio · Next.js · React · JavaScript · Ruby · Homebrew
 
-## Projects
+## Selected work
 
 - **[Finder](https://github.com/abhskyd/finder)** — A keyboard-first file manager with fuzzy search, Git status and asynchronous previews.
 - **[Terminal portfolio](https://github.com/abhskyd/abhskyd.github.io)** — A portfolio you can navigate from a shell, with history, tab completion and switchable themes. [Live site](https://abhskyd.github.io/).
