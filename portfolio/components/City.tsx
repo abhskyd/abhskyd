@@ -41,13 +41,13 @@ export function City() {
                 y="1"
                 width="3"
                 height="1.4"
-                fill="#70d5ff"
+                fill="#decaab"
                 opacity=".55"
               />
             </pattern>
           </defs>
           {Array.from({ length: n + 1 }, (_, i) => (
-            <g key={i} stroke="#284260" strokeWidth=".9">
+            <g key={i} stroke="#5b6454" strokeWidth=".9">
               {[0, 1].map((a) => (
                 <polyline
                   key={a}
@@ -68,12 +68,12 @@ export function City() {
               const h = 8 + ratio * 132,
                 col =
                   i === index
-                    ? "#aaffde"
+                    ? "#f7d8aa"
                     : ratio > 0.65
-                      ? "#00dbff"
+                      ? "#d9ac78"
                       : ratio > 0.38
-                        ? "#5489ff"
-                        : "#9966ff";
+                        ? "#a4ad8d"
+                        : "#78866e";
               const corners = [
                 [-1, -1],
                 [1, -1],
@@ -103,7 +103,7 @@ export function City() {
                         <g key={j}>
                           <polygon
                             points={face}
-                            fill={j % 2 ? "#10182a" : "#163464"}
+                            fill={j % 2 ? "#353f32" : "#4b5943"}
                             stroke={col}
                             strokeWidth=".5"
                           />
@@ -114,7 +114,7 @@ export function City() {
                     <polygon
                       points={points(roof)}
                       fill={col}
-                      stroke="#cff"
+                      stroke="#e9dbc7"
                       strokeWidth=".65"
                     />
                   </g>

@@ -78,19 +78,20 @@ def stars(n, w, h, seed=42):
     )
 
 
-# A terminal prompt with an angled cursor, optimized for small avatar sizes.
-MARK = """<path fill="#F1F5F9" d="M14 24H30L61 50 30 76H14L45 50Z"/>
-<path fill="#93C5FD" d="M59 64H89V76H59Z"/>"""
+# A geometric AY monogram with a single warm accent.
+MARK = """<path fill="#F5F3ED" fill-rule="evenodd" d="M4 73 23 23H36L55 73H42L38 62H21L17 73ZM25 51H34L29.5 37Z"/>
+<path fill="#F5F3ED" d="M46 23H60L72 44 84 23H98L78 57V73H65V57Z"/>
+<rect x="85" y="64" width="9" height="9" fill="#E8BA8C"/>"""
 
 
 def avatar():
     return svg(
         800,
         800,
-        "Terminal prompt logo",
-        '<rect width="800" height="800" fill="#0B1220"/>'
-        + '<rect x="116" y="116" width="568" height="568" rx="128" fill="#121E30" stroke="#293749" stroke-width="4"/>'
-        + group(132, 130, MARK, "scale(5.3)"),
+        "AY monogram",
+        '<rect width="800" height="800" fill="#252923"/>'
+        + '<rect x="65" y="65" width="670" height="670" fill="none" stroke="#78816b" stroke-width="4"/>'
+        + group(108, 111, MARK, "scale(5.8)"),
         False,
     )
 
@@ -176,24 +177,25 @@ def core():
 
 
 def hero():
-    body = (
-        box(1, 1, 1198, 398, 22, "#050508")
-        + '<rect width="1200" height="400" rx="20" fill="url(#grid)" opacity=".6"/>'
-        + stars(400, 1200, 400)
-        + group(905, 200, core(), "scale(.70)")
-        + group(60, 45, MARK, "scale(.48)")
-    )
-    body += txt(57, 178, "Abhishek Yadav", 68, W, False, True, -2)
-    body += txt(60, 234, "Software developer", 34, "url(#ice)", False)
-    body += txt(60, 283, "Systems · Developer tools · Web", 23, M, False)
-    body += txt(60, 348, "@abhskyd", 23, C)
-    return svg(1200, 400, "Abhishek Yadav · Software developer · @abhskyd", body)
+    body = '<rect width="1200" height="280" rx="8" fill="#252923"/>'
+    body += '<path d="M37 24V256M1163 24V256M37 24H1163M37 256H1163" fill="none" stroke="#697461" stroke-width="1"/>'
+    body += txt(64, 61, "SOFTWARE DEVELOPER / @abhskyd", 17, "#e8ba8c", True, False, 1.8)
+    body += txt(62, 151, "Abhishek Yadav", 78, "#f5f3ed", False, True, -4)
+    body += txt(66, 207, "AI   /   Web   /   Systems   /   Blockchain", 22, "#ced3c1", True)
+    body += '<g transform="translate(1013 140)">'
+    body += '<circle r="88" fill="none" stroke="#78816b" stroke-dasharray="4 6"/><circle r="64" fill="none" stroke="#78816b"/>'
+    body += '<path d="M-88 0H88M0 -88V88" stroke="#78816b" stroke-width="1"/>'
+    for x, y in [(-61, -61), (61, -61), (-61, 61), (61, 61)]:
+        body += f'<rect x="{x-10}" y="{y-10}" width="20" height="20" fill="#252923" stroke="#e8ba8c"/>'
+    body += '<circle r="37" fill="#37392f" stroke="#e8ba8c"/>'
+    body += txt(0, 9, "AY", 30, "#f5f3ed", False, True, -2, "middle") + '</g>'
+    return svg(1200, 280, "Abhishek Yadav · AI, web, systems and blockchain", body, False)
 
 
 def signature(light):
     ink = "#152337" if light else W
     sub = "#385375" if light else M
-    mark = MARK.replace("#F1F5F9", ink).replace("#93C5FD", "#2563EB" if light else "#93C5FD")
+    mark = MARK.replace("#F5F3ED", ink).replace("#E8BA8C", "#BF431D" if light else "#E8BA8C")
     body = group(6, 15, mark, "scale(.64)") + txt(
         98, 57, "Abhishek Yadav", 25, ink, False, True
     )

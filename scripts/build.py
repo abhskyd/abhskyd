@@ -25,15 +25,16 @@ def readme(d):
     url = "https://github.com/" + d["login"]
     parts = [
         picture("hero/nexus", "Abhishek Yadav · Software developer · @abhskyd"),
-        "I build command-line tools, systems software, and web applications. "
-        "I'm interested in Rust, responsive terminal interfaces, and developer tooling.",
-        f"[Website](https://abhskyd.github.io/) · [Repositories]({url}?tab=repositories) · [{label}]({link})",
+        "I’m Abhishek, a software developer interested in **AI, web development, systems engineering, and blockchain**. "
+        "I build developer tools and web applications, with a particular interest in how software works under the hood.",
+        f"[Terminal site](https://abhskyd.github.io/) · [Repositories]({url}?tab=repositories) · [{label}]({link})",
     ]
     if d["projects"]:
-        parts.append("## Technologies")
+        parts.append("## Focus areas\n\n- **AI** — models, agents, and inference.\n- **Web** — interfaces, APIs, and application architecture.\n- **Systems** — Rust, runtimes, and developer tooling.\n- **Blockchain** — decentralized networks, protocols, and cryptography.")
+        parts.append("## Technologies used")
         stacks = list(dict.fromkeys(tech for project in d["projects"] for tech in project["stack"]))
         parts.append(" · ".join(stacks))
-        parts.append("## Projects")
+        parts.append("## Selected work")
         projects = []
         for project in d["projects"]:
             line = f"- **[{project['title']}]({project['url']})** — {project['detail']}"
@@ -43,15 +44,9 @@ def readme(d):
         parts.append("\n".join(projects))
 
     parts.append("## GitHub activity")
-    if live:
-        parts += [
-            picture("telemetry/dashboard", "GitHub activity and language distribution"),
-            d["scope"],
-        ]
-    else:
-        parts.append(
-            f"[View contributions and activity on GitHub]({url}#js-contribution-activity)."
-        )
+    parts.append(
+        f"[View contributions and activity on GitHub]({url}#js-contribution-activity)."
+    )
 
     parts += [
         "<details>\n<summary>Activity visualizations</summary>",
@@ -107,7 +102,7 @@ def render(raw):
         "DATA.md": table(d),
         "assets/hero/nexus.svg": hero(),
         "assets/branding/avatar.svg": avatar(),
-        "assets/branding/mark.svg": svg(100, 100, "Terminal prompt logo", MARK, False),
+        "assets/branding/mark.svg": svg(100, 100, "AY monogram", MARK, False),
         "portfolio/public/horizon.svg": svg(
             800, 800, "Event horizon", group(400, 400, core()), False
         ),

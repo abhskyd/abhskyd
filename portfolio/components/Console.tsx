@@ -4,15 +4,14 @@ import data from "../app/profile";
 
 export function Console() {
   const [input, edit] = useState("");
-  const [log, setLog] = useState([
-    "Type help for commands.",
-  ]);
+  const [log, setLog] = useState(["Type help for commands."]);
   const history = useRef<string[]>([]),
     pos = useRef(0),
     screen = useRef<HTMLDivElement>(null);
   const commands: Record<string, string> = {
-    help: "whoami · projects · stack · activity · github · clear",
+    help: "whoami · interests · projects · stack · activity · github · clear",
     whoami: "Abhishek Yadav / @abhskyd / Software developer",
+    interests: "AI / web / systems engineering / blockchain",
     projects:
       data.projects.map((p) => p.title + "   " + p.url).join("\n") ||
       "No featured repositories.",

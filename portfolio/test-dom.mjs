@@ -43,6 +43,9 @@ const get = (s) => {
 try {
   await wait();
   assert.ok(get("h1").textContent.includes("Abhishek"));
+  get('.map-node[aria-pressed="false"]').click();
+  await wait();
+  assert.equal(get(".detail-title h2").textContent, "Artificial intelligence");
   for (const img of doc.images)
     assert.ok(img.src.startsWith("data:image/svg+xml"));
   if (data.projects.length > 1) {

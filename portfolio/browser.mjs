@@ -44,10 +44,12 @@ try {
     );
     assert.deepEqual(errors, []);
     await page.setContent(readFileSync("../assets/hero/nexus.svg", "utf8"));
-    const moving = await page
-      .locator(".spin")
-      .evaluate((el) => getComputedStyle(el).animationName);
-    assert.equal(moving, width < 600 ? "none" : "spin");
+    assert.ok(
+      await page
+        .locator("svg title")
+        .textContent()
+        .then((text) => text.includes("Abhishek Yadav")),
+    );
     await context.close();
   }
 } finally {
